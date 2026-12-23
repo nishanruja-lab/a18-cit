@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Citra & Co. | UKI A18
 
 An interactive three-page storefront built on the original Citra & Co. project with HTML, Tailwind CSS, custom CSS and vanilla JavaScript. Developed with AI assistance.
@@ -16,3 +17,6 @@ Compiled Tailwind styles are included. To regenerate them after changing utility
 - On a phone, open the menu and navigate between pages.
 
 This is a frontend demonstration. Use sample contact details. Bookings and shopping data are local to the browser. No payment, email delivery or real reservation takes place.
+=======
+# a18-cit
+>>>>>>> 3d1616ce522c9438a230af1a271a6ae7e64dee1e
