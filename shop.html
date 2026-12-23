@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Citra &amp; Co.</title>
+<!-- Tailwind CSS -->
+<link rel="stylesheet" href="tailwind.css?v=20261218b">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css?v=20261218b">
+<script src="products.js?v=20261218b" defer></script>
+<script src="main.js" defer></script>
+<script src="shop.js?v=20261218" defer></script>
+</head>
+<body id="top">
+<div class="page" id="home">
+ <!-- 1. Header and page title -->
+<header>
+
+    <div class="topbar flex items-center justify-between">
+
+        <!-- Brand Logo -->
+        <a class="brand" href="index.html">
+            <b>C&amp;</b>
+            <span>Citra<br>&amp; Co.</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav id="nav" aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html" aria-current="page">Shop</a>
+
+            <a href="index.html#collections">Collections</a>
+
+            <a href="index.html#journal">Journal</a>
+
+            <a href="index.html#about">About</a>
+
+            <a href="studio.html">Studio</a>
+
+        </nav>
+
+        <!-- Booking and Shopping Bag -->
+        <div class="account flex items-center gap-4">
+
+            <a href="studio.html#booking" class="book-visit">
+                Book a Visit
+            </a>
+
+            <button class="pill" id="bagButton" type="button">
+                &bull; Bag (<span id="count">0</span>)
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu"
+                    type="button"
+                    class="lg:hidden"
+                    aria-label="Toggle navigation"
+                    aria-controls="nav"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+<main class="subpage shop-page">
+      <section class="shop-banner grid md:grid-cols-2 items-center bg-sand pad">
+        <div>
+          <small>Home / Shop</small>
+          <h1 class="mt-5">
+            The shop
+            <br />
+            <span>Made by hand</span>
+          </h1>
+          <p>
+            Vases, tableware, candles and dried botanicals — every piece is made in small batches in our Kandy studio.
+          </p>
+          <small class="soft">● Free shipping over $80</small>
+        </div>
+        <img
+          class="ml-auto max-h-72"
+          src="image/shop-hero.png"
+          alt="Stoneware vases, orange and dried stem"
+        />
+      </section>
+      <section class="pad shop-filters border-b" aria-label="Product filters">
+        <div id="categories" class="flex flex-wrap gap-2"></div>
+
+          <input
+            class="sm:max-w-64"
+            id="search"
+            type="search"
+            placeholder="Search vases, candles…"
+            aria-label="Search"
+          />
+          <label class="sort-by">Sort <select class="sm:max-w-48" id="sort" aria-label="Sort products">
+            <option>Featured</option>
+            <option>Price low to high</option>
+            <option>Price high to low</option>
+            <option>Rating</option>
+            <option>Name</option>
+          </select></label>
+        <label class="price-range">Max price
+          <input type="range" id="price" value="100" max="100" aria-label="Maximum price" />
+          <span>$<output id="limit" for="price">100</output></span>
+        </label>
+        <div class="filter-summary">
+          <label><input type="checkbox" id="only" /> Wishlist only (<span id="likes"></span>)</label>
+          <small id="results" role="status"></small>
+        </div>
+      </section>
+      <section
+        id="grid"
+        class="pad grid sm:grid-cols-2 lg:grid-cols-3 gap-6 py-10"
+        aria-label="Products"
+      ></section>
+      <section class="grid md:grid-cols-3 bg-citrus text-white items-center">
+        <div class="md:col-span-2 pad py-10">
+          <small>Studio seconds</small>
+          <h2 class="mt-4">Little flaws, lower prices</h2>
+          <p>Find one-of-a-kind pieces with tiny glaze marks in our studio.</p>
+          <a class="soft" href="studio.html#booking">Book a visit</a>
+        </div>
+        <img class="w-full" src="image/studio-orange.png" alt="Orange" />
+      </section>
+      <dialog id="quick" aria-label="Product details"></dialog>
+
+</main>
+  <!-- 9. Footer -->
+  <footer>
+    <span>© <span id="year"></span> Citra &amp; Co. — Handmade with warmth</span>
+    <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="studio.html">Studio</a>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://www.pinterest.com/">Pinterest</a>
+        <a href="#privacy">Privacy</a></nav></footer>
+  <!-- Shopping bag -->
+  <dialog id="bag" aria-label="Shopping bag">
+
+    <!-- Bag Header -->
+    <div class="bag-header">
+        <h2>Your Bag</h2>
+
+        <button id="closeBag" aria-label="Close bag">
+            ✕
+        </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-info">
+
+        <p id="shipping">
+            Spend $80 to get free shipping
+        </p>
+
+        <progress id="progress" value="0" max="80">
+        </progress>
+
+    </div>
+
+    <!-- Shopping Bag Products -->
+    <div id="items">
+
+        <p>Your shopping bag is empty.</p>
+
+    </div>
+
+    <!-- Bag Footer -->
+    <div class="bag-footer">
+
+        <div class="subtotal-row">
+            <h3>Subtotal</h3>
+            <strong id="subtotal">$0</strong>
+        </div>
+
+        <button id="checkout" disabled>
+            Checkout
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- Notification Message -->
+<div id="toast" role="status" hidden></div>
+  <aside class="note" id="privacy">
+    <h2>Privacy</h2>
+    <p>This class demo saves your bag, visits, favorites and newsletter address in this browser only. Use sample details. No payment, reservation or email is sent.</p>
+    <a href="#top">Back to top</a>
+  </aside>
+  <a id="back" hidden href="#top" aria-label="Back to top">↑</a>
+</div>
+</body>
+</html>

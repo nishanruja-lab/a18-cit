@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citra &amp; Co. | Sunlit Objects</title>
+<!-- Tailwind CSS -->
+<link rel="stylesheet" href="tailwind.css?v=20261218b">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css?v=20261218b">
+<script src="products.js?v=20261218b" defer></script>
+<script src="main.js" defer></script>
+<script src="home.js?v=20261218" defer></script>
+</head>
+<body id="top">
+<div class="page" id="home">
+ <!-- 1. Header and page title -->
+<header>
+
+    <div class="topbar flex items-center justify-between">
+
+        <!-- Brand Logo -->
+        <a class="brand" href="index.html">
+            <b>C&amp;</b>
+            <span>Citra<br>&amp; Co.</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav id="nav" aria-label="Main navigation">
+
+            <a href="index.html" aria-current="page">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="index.html#collections">Collections</a>
+
+            <a href="index.html#journal">Journal</a>
+
+            <a href="index.html#about">About</a>
+
+            <a href="studio.html">Studio</a>
+
+        </nav>
+
+        <!-- Booking and Shopping Bag -->
+        <div class="account flex items-center gap-4">
+
+            <a href="studio.html#booking" class="book-visit">
+                Book a Visit
+            </a>
+
+            <button class="pill" id="bagButton" type="button">
+                &bull; Bag (<span id="count">0</span>)
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu"
+                    type="button"
+                    class="lg:hidden"
+                    aria-label="Toggle navigation"
+                    aria-controls="nav"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Page Title -->
+    <h1>
+        Sunlit objects &amp; elements
+        <br>
+        <em>for calm homes</em>
+    </h1>
+
+</header>
+  <main>
+    <!-- 2. Signature collection -->
+    <section class="hero grid grid-cols-1 min-[651px]:grid-cols-[1fr_1fr] items-end">
+      <div class="hero-copy">
+        <p>Handmade ceramics, dried botanicals and warm citrus tones — curated pieces that bring the slow glow of a late afternoon into every room.</p>
+        <p class="label">
+          <span id="greeting"></span> · Autumn Edit 2026
+        </p>
+        <h2>Our signature collection</h2>
+        <!-- Hero Finish Selector -->
+<div class="finish-selector" role="group" aria-label="Ceramic finish">
+
+    <button class="finish-dot peach active"
+            data-color="peach"
+            aria-label="Peach finish"
+            aria-pressed="true">
+    </button>
+
+    <button class="finish-dot sage"
+            data-color="sage"
+            aria-label="Sage finish"
+            aria-pressed="false">
+    </button>
+
+    <button class="finish-dot blue"
+            data-color="blue"
+            aria-label="Blue finish"
+            aria-pressed="false">
+    </button>
+
+    <span id="finishLabel" role="status">Peach · 3 Finishes</span>
+
+</div>
+        <p>Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
+        <a class="button" href="shop.html">Shop now</a>
+      </div>
+      <div class="hero-image" id="heroImage" data-glaze="peach">
+        <img src="image/hero.webp" width="1235" height="771"
+             alt="White and peach ceramic vases with leafy stems and fresh oranges">
+        <!-- The viewBox follows the photo at every screen width. -->
+        <svg class="glaze" viewBox="0 0 600 374.575" aria-hidden="true">
+          <defs>
+            <linearGradient id="ceramic">
+              <stop stop-color="currentColor"/>
+              <stop offset=".4" stop-color="var(--shine)"/>
+              <stop offset="1" stop-color="currentColor"/>
+            </linearGradient>
+          </defs>
+          <rect x="407.5" y="174" width="62.5" height="94" rx="8" fill="url(#ceramic)"/>
+          <ellipse cx="438.75" cy="174.5" rx="31.25" ry="6" fill="currentColor"/>
+          <path d="M454 169L451 181" stroke="#576345" stroke-width="2" stroke-linecap="round"/>
+          <rect x="443" y="303" width="39" height="54" rx="8" fill="url(#ceramic)"/>
+          <ellipse cx="462.5" cy="303" rx="19.5" ry="5.8" fill="currentColor"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. Statistics and testimonial -->
+    <section class="stats-bar grid grid-cols-1 min-[651px]:grid-cols-[1fr_2fr]" aria-label="Studio in numbers and customer review">
+      <dl class="stats m-0 flex items-center justify-evenly gap-[0.6rem] py-[1.6rem] px-4 bg-[#f7f8f9]">
+        <div class="flex flex-col-reverse">
+            <dt>Happy homes</dt>
+            <dd id="homes">12k+</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+            <dt>Handmade pieces</dt>
+            <dd id="pieces">340</dd>
+        </div>
+    </dl>
+      <blockquote class="m-0 flex items-center justify-between gap-4" id="reviews" aria-label="Customer reviews">
+        <button id="prev" aria-label="Previous review">←</button>
+        <div class="review-copy">
+          <span id="quote"></span>
+          <div id="dots"></div>
+        </div>
+        <button id="next" aria-label="Next review">→</button>
+    </blockquote>
+    </section>
+
+    <!-- 4. Collections -->
+    <section class="collections grid mt-8 grid-cols-1 min-[651px]:mt-16 min-[651px]:grid-cols-[1fr_1.1fr_1fr]" id="collections" aria-label="Collections">
+      <img class="citrus" src="image/citrus.webp" alt="Arrangement of orange slices">
+      <article class="rituals grid content-center gap-[0.7rem] text-center bg-[#f6f7f8]">
+        <a id="collection" href="shop.html?cat=tableware">
+          <h2 id="collectionTitle">Small Rituals</h2>
+          <p id="caption"></p>
+          <div class="items"><img id="collectionPic" alt="" src="image/rituals.webp"></div>
+        </a>
+        <div id="slides"></div>
+      </article>
+      <article class="fresh flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2"><h2>Fresh picks</h2><small id="variety"></small></div>
+        <img id="orange" src="image/orange.webp" alt="A ripe orange with a green leaf">
+        <div class="flex gap-3">
+          <button id="fruitPrev" aria-label="Previous variety">←</button>
+          <button id="fruitNext" aria-label="Next variety">→</button>
+        </div>
+      </article>
+    </section>
+    <!-- 5. Studio values -->
+    <section class="features grid grid-cols-1 min-[651px]:grid-cols-3 min-[901px]:grid-cols-[1.8fr_repeat(3,1fr)] items-stretch gap-4 px-[var(--pad)] py-8 min-[651px]:py-14" id="about">
+      <div class="col-span-full min-[901px]:col-auto">
+        <h2>Crafted slowly, <em>delivered warmly</em></h2>
+        <p>Every order is wrapped in recycled paper and dried orange peel — a small, fragrant hello from our studio.</p>
+        <i>Since 2019 · Kandy</i>
+    </div>
+      <article class="grid place-content-center gap-2 p-4 text-center border border-[#dedbd7] rounded-[0.4rem] transition-transform duration-[250ms] hover:-translate-y-1.5">
+        <h3>Free shipping</h3>
+        <strong>$0</strong>
+        <small>Orders over $80</small>
+    </article>
+      <article class="grid place-content-center gap-2 p-4 text-center border border-[#dedbd7] rounded-[0.4rem] transition-transform duration-[250ms] hover:-translate-y-1.5">
+        <h3>Handmade</h3>
+        <strong>100%</strong>
+        <small>Small-batch ceramics</small>
+    </article>
+      <article class="grid place-content-center gap-2 p-4 text-center border border-[#dedbd7] rounded-[0.4rem] transition-transform duration-[250ms] hover:-translate-y-1.5">
+        <h3>Easy returns</h3>
+        <strong>30d</strong>
+        <small>No questions asked</small>
+    </article>
+    </section>
+    <!-- 6. Shop and featured product -->
+    <section class="shop grid grid-cols-2 min-[901px]:grid-cols-[1.1fr_0.85fr_1.45fr] gap-[0.6rem] min-[651px]:gap-4 py-8 px-[var(--pad)] bg-mist" id="shop" aria-label="Shop the collection">
+      <figure class="relative m-0 grid content-center">
+        <figcaption>New</figcaption>
+        <img src="image/bowl.webp" alt="Ceramic bowl filled with oranges">
+        <button class="button pale" data-add="citrus-fruit-bowl">+ Add the bowl</button>
+    </figure>
+      <figure class="relative m-0 grid content-center">
+        <figcaption>Botanicals</figcaption>
+        <img src="image/stems.webp" alt="Small studio vessels with dried stems">
+    </figure>
+      <article class="product grid grid-cols-[1fr_2.5rem] col-span-full min-[901px]:col-auto gap-4 p-[1.4rem] rounded-[0.35rem] bg-white">
+        <div>
+            <div class="product-label">
+                <span>Studio pick</span>
+                <span>★ 4.9</span>
+            </div>
+        <h2>Amber bud vase</h2>
+        <small id="vaseLabel">Finish · Amber</small>
+        <img id="vase" src="image/vase.webp" alt="Amber bud vase with a narrow neck">
+        <p>Hand-glazed stoneware, 14 cm. Perfect for a single stem or dried grass.</p>
+        <div class="actions">
+            <a class="button pale" href="shop.html?product=amber-bud-vase">Details</a>
+          <button
+            type="button"
+            class="button"
+            id="addVase"
+            data-id="amber-bud-vase"
+            data-name="Amber Bud Vase"
+            data-price="48"
+            data-image="image/amber-bud-vase.png">
+
+            Add — $48
+
+          </button>
+        </div>
+      </div>
+      <div class="swatches grid content-start gap-2 p-[0.35rem] border border-[#eee]" role="group" aria-label="Vase finishes">
+        <button data-finish="Amber" aria-label="Amber" aria-pressed="true"></button>
+        <button data-finish="Peach" aria-label="Peach" aria-pressed="false"></button>
+        <button data-finish="Mist" aria-label="Mist" aria-pressed="false"></button>
+        <button data-finish="Chalk" aria-label="Chalk" aria-pressed="false"></button>
+        <button data-finish="Apricot" aria-label="Apricot" aria-pressed="false"></button>
+      </div>
+      </article>
+    </section>
+    <!-- 7. Journal -->
+    <section class="journal grid grid-cols-1 min-[651px]:grid-cols-[1.15fr_1fr_0.8fr] min-[651px]:gap-[1.6rem] pt-8 min-[651px]:pt-14 min-[651px]:pr-[var(--pad)] min-[651px]:pb-4" id="journal">
+      <article class="editorial">
+        <h2>Designing for<br>stillness</h2>
+        <p>Our journal explores the small details that make a home feel restful — natural light, honest materials and the colour of ripe fruit.</p>
+        <button id="read" aria-expanded="false">Read the journal</button> 
+        <a href="#guide">Styling guide</a>
+    </article>
+      <article id="article">
+        <small id="time">Journal · 3 min</small>
+        <h2>Five ways to style <em>citrus tones</em></h2>
+        <p>Warm oranges pair beautifully with chalky whites and soft greys. Start with one hero object and build around it.</p>
+        <h3 id="guide">Inside</h3>
+        <ul>
+            <li>Choosing a focal piece</li>
+            <li>Layering texture with dried stems</li>
+            <li>Balancing warm and cool</li>
+            <li hidden>Soften the edges with olive stems.</li>
+            <li hidden>Leave space for morning light.</li>
+        </ul>
+    </article>
+      <article class="look">
+        <h2>Shop the look</h2>
+        <a href="shop.html?product=morning-set">
+            <span>Morning set <b>$96</b></span>
+            <img src="image/morning.webp" alt="Morning set styled with citrus fruit">
+        </a>
+        <button class="button pale" data-add="morning-set">Add set to bag</button>
+    </article>
+    </section>
+    <!-- 8. Studio and newsletter -->
+    <section class="visit grid grid-cols-1 min-[651px]:grid-cols-[1fr_1.2fr] items-center gap-6 min-[651px]:gap-12 py-10 px-[var(--pad)]" id="studio">
+      <div>
+        <h2>Visit our studio</h2>
+        <small>Open Thu – Sun · 10am – 6pm</small>
+        <p>Come by for tea, browse seconds at studio prices, or book a private pottery session for two.</p>
+        <a class="button" href="studio.html#booking">Book a visit</a>
+    </div>
+      <div class="newsletter bg-mist p-[1.6rem]" id="contact">
+        <span class="label">The Citra letter</span>
+        <h2>Seasonal notes, once a month</h2>
+        <p>New collections, studio stories and 10% off your first order.</p>
+        <form id="newsletter" novalidate>
+            <label for="email">Your email</label>
+            <div>
+                <input id="email" type="email" placeholder="Your email" required>
+                <button class="button">Join</button>
+            </div>
+        <p role="status" id="feedback"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <!-- 9. Footer -->
+  <footer>
+    <span>© <span id="year"></span> Citra &amp; Co. — Handmade with warmth</span>
+    <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="studio.html">Studio</a>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://www.pinterest.com/">Pinterest</a>
+        <a href="#privacy">Privacy</a></nav></footer>
+  <!-- Shopping bag -->
+  <dialog id="bag" aria-label="Shopping bag">
+
+    <!-- Bag Header -->
+    <div class="bag-header">
+        <h2>Your Bag</h2>
+
+        <button id="closeBag" aria-label="Close bag">
+            ✕
+        </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-info">
+
+        <p id="shipping">
+            Spend $80 to get free shipping
+        </p>
+
+        <progress id="progress" value="0" max="80">
+        </progress>
+
+    </div>
+
+    <!-- Shopping Bag Products -->
+    <div id="items">
+
+        <p>Your shopping bag is empty.</p>
+
+    </div>
+
+    <!-- Bag Footer -->
+    <div class="bag-footer">
+
+        <div class="subtotal-row">
+            <h3>Subtotal</h3>
+            <strong id="subtotal">$0</strong>
+        </div>
+
+        <button id="checkout" disabled>
+            Checkout
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- Notification Message -->
+<div id="toast" role="status" hidden></div>
+  <aside class="note" id="privacy">
+    <h2>Privacy</h2>
+    <p>This class demo saves your bag, visits, favorites and newsletter address in this browser only. Use sample details. No payment, reservation or email is sent.</p>
+    <a href="#top">Back to top</a>
+  </aside>
+  <a id="back" hidden href="#top" aria-label="Back to top">↑</a>
+</div>
+</body>
+</html>

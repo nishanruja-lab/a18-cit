@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio | Citra &amp; Co.</title>
+<!-- Tailwind CSS -->
+<link rel="stylesheet" href="tailwind.css?v=20261218b">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css?v=20261218b">
+<script src="products.js?v=20261218b" defer></script>
+<script src="main.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body id="top">
+<div class="page" id="home">
+ <!-- 1. Header and page title -->
+<header>
+
+    <div class="topbar flex items-center justify-between">
+
+        <!-- Brand Logo -->
+        <a class="brand" href="index.html">
+            <b>C&amp;</b>
+            <span>Citra<br>&amp; Co.</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav id="nav" aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="index.html#collections">Collections</a>
+
+            <a href="index.html#journal">Journal</a>
+
+            <a href="index.html#about">About</a>
+
+            <a href="studio.html" aria-current="page">Studio</a>
+
+        </nav>
+
+        <!-- Booking and Shopping Bag -->
+        <div class="account flex items-center gap-4">
+
+            <a href="studio.html#booking" class="book-visit">
+                Book a Visit
+            </a>
+
+            <button class="pill" id="bagButton" type="button">
+                &bull; Bag (<span id="count">0</span>)
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu"
+                    type="button"
+                    class="lg:hidden"
+                    aria-label="Toggle navigation"
+                    aria-controls="nav"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+<main class="subpage">
+      <section class="bg-sand pad py-14 grid md:grid-cols-2 gap-10">
+        <div>
+          <small>Home / Studio</small>
+          <h1 class="mt-6">
+            Visit our studio
+            <br />
+            <span>in the hills of Kandy</span>
+          </h1>
+          <p>Come for tea, browse the shelves or try the pottery wheel.</p>
+          <a class="btn" href="#booking">Book a visit</a>
+          <a class="soft" href="#faq">Questions</a>
+        </div>
+        <div class="bg-white p-7 shadow-lg">
+          <h2>Opening hours</h2>
+          <p id="status"></p>
+          <ul id="hours"></ul>
+          <p>12 Peradeniya Road, Kandy · Sri Lanka time</p>
+        </div>
+      </section>
+      <section class="pad py-12">
+        <h2>
+          Ways to spend
+          <span>the afternoon</span>
+        </h2>
+        <div class="grid md:grid-cols-3 gap-4 mt-6">
+          <button class="perk" data-pick="visit">
+            <small>Drop in</small>
+            <strong>Studio visit</strong>
+            Tea, a kiln room tour and first pick of seconds.
+            <small>Free · 45 min</small>
+          </button>
+          <button class="perk" data-pick="pottery">
+            <small>Most loved</small>
+            <strong>Pottery for two</strong>
+            Throw two cups on the wheel with a friend.
+            <small>$90 for two · 2 hours</small>
+          </button>
+          <button class="perk" data-pick="style">
+            <small>One on one</small>
+            <strong>Styling session</strong>
+            Bring photos of your space to plan a shelf.
+            <small>$35 per guest · 1 hour</small>
+          </button>
+        </div>
+      </section>
+      <section class="grid md:grid-cols-5" id="booking">
+        <form id="reserve" class="md:col-span-3 bg-mist pad py-10" novalidate>
+          <h2>Reserve your visit</h2>
+          <p>Thursday to Sunday · Fields marked * are required.</p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="sm:col-span-2">
+              Full name *
+              <input name="fullName" autocomplete="name" required />
+            </label>
+            <label>
+              Email *
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              Phone
+              <input name="phone" type="tel" />
+            </label>
+            <label>
+              Experience *
+              <select name="experience" required>
+                <option value="">Choose one</option>
+                <option value="visit">Studio visit</option>
+                <option value="pottery">Pottery for two</option>
+                <option value="style">Styling session</option>
+              </select>
+            </label>
+            <label>
+              Guests *
+              <input
+                name="guests"
+                type="number"
+                min="1"
+                max="6"
+                value="1"
+                required
+              />
+            </label>
+            <label>
+              Date *
+              <input name="date" type="date" required />
+            </label>
+            <label>
+              Time *
+              <select name="time" required>
+                <option value="">Choose a time</option>
+              </select>
+            </label>
+            <label class="sm:col-span-2">
+              Anything we should know?
+              <textarea name="message" maxlength="300"></textarea>
+              <span id="counter">0/300</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-3 items-center justify-between mt-5">
+            <h2>
+              Total $
+              <span id="total">0</span>
+            </h2>
+            <button class="btn">Confirm booking</button>
+          </div>
+        </form>
+        <aside class="md:col-span-2 pad py-10">
+          <h2>Your bookings</h2>
+          <p>Practice bookings are saved on this browser only.</p>
+          <div id="bookings" aria-live="polite"></div>
+          <img
+            class="ml-auto w-16 mt-8"
+            src="image/botanical-sprig.png"
+            alt=""
+          />
+        </aside>
+      </section>
+      <section class="pad grid md:grid-cols-3 py-14 gap-6" id="faq">
+        <div>
+          <h2>Good to know</h2>
+          <button id="toggle" class="soft mt-4">Open all</button>
+        </div>
+        <div class="md:col-span-2">
+          <details>
+            <summary>Do I need to book a visit?</summary>
+            <p>
+              Drop in during opening hours. Reserve a place for guided sessions.
+            </p>
+          </details>
+          <details>
+            <summary>What happens to the cups I make?</summary>
+            <p>We glaze and fire them, then arrange collection.</p>
+          </details>
+          <details>
+            <summary>Can I bring children?</summary>
+            <p>Children are welcome with an adult on studio visits.</p>
+          </details>
+          <details>
+            <summary>How do I change a booking?</summary>
+            <p>Cancel it under Your bookings, then choose a new time.</p>
+          </details>
+          <details>
+            <summary>Do you ship internationally?</summary>
+            <p>We currently ship within Sri Lanka.</p>
+          </details>
+        </div>
+      </section>
+
+</main>
+  <!-- 9. Footer -->
+  <footer>
+    <span>© <span id="year"></span> Citra &amp; Co. — Handmade with warmth</span>
+    <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="studio.html">Studio</a>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://www.pinterest.com/">Pinterest</a>
+        <a href="#privacy">Privacy</a></nav></footer>
+  <!-- Shopping bag -->
+  <dialog id="bag" aria-label="Shopping bag">
+
+    <!-- Bag Header -->
+    <div class="bag-header">
+        <h2>Your Bag</h2>
+
+        <button id="closeBag" aria-label="Close bag">
+            ✕
+        </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-info">
+
+        <p id="shipping">
+            Spend $80 to get free shipping
+        </p>
+
+        <progress id="progress" value="0" max="80">
+        </progress>
+
+    </div>
+
+    <!-- Shopping Bag Products -->
+    <div id="items">
+
+        <p>Your shopping bag is empty.</p>
+
+    </div>
+
+    <!-- Bag Footer -->
+    <div class="bag-footer">
+
+        <div class="subtotal-row">
+            <h3>Subtotal</h3>
+            <strong id="subtotal">$0</strong>
+        </div>
+
+        <button id="checkout" disabled>
+            Checkout
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- Notification Message -->
+<div id="toast" role="status" hidden></div>
+  <aside class="note" id="privacy">
+    <h2>Privacy</h2>
+    <p>This class demo saves your bag, visits, favorites and newsletter address in this browser only. Use sample details. No payment, reservation or email is sent.</p>
+    <a href="#top">Back to top</a>
+  </aside>
+  <a id="back" hidden href="#top" aria-label="Back to top">↑</a>
+</div>
+</body>
+</html>
